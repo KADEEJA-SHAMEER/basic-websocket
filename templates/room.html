@@ -21,7 +21,7 @@
     }
 
     document.querySelector('#chat-send').onclick=function(){
-    const input = document.querySelector('#chat-input).value;
+    const input = document.querySelector('#chat-input').value;
     let message=input.value
     chatsocket.send(JSON.stringify({'message':message}))
     input.value=''
