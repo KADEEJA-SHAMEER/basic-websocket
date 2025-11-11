@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1> simple chat room example</h1>
+
+ <textarea id="chat_log" cols="50" rows="20" readonly></textarea>
+<input type="text" name="" id="chat-input">
+<button id="chat-send">send</button>
+
+<script>
+    const chatsocket = new WebSocket(
+    'ws://'+window.local.host+'/ws/chat/')
+
+    chatsocket .onmessage=function(e){
+     data=JSON.parse(e.data)
+     document.querySelector('#chat_log').value += data.message + \n
+    }
+
+    document.querySelector('#chat-send').onclick=function(){
+    const input = document.querySelector('#chat-input).value;
+    let message=input.value
+    chatsocket.send(JSON.stringify({'message':message}))
+    input.value=''
+    }
+</script>
+</body>
+</html>
